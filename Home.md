@@ -32,3 +32,21 @@ Welcome to the ubiquitous_display_description wiki!
     roslaunch ubiquitous_display_description ubiquitous_display_description.launch gui:=true
 ##### _GAZEBOのためのURDFモデル_
     roslaunch ubiquitous_display_description ubiquitous_display_for_gazebo_description.launch gui:=true
+
+その他
+    ---
+- xacroファイルからurdfファイルへの変換
+
+    $ roscd ubiquitous_display_description/robots
+
+    $ rosrun xacro xacro --inorder -o ubiquitous_display.urdf ubiquitous_display.urdf.xacro
+
+- **youBot** との連携
+
+    $ roslaunch youbot_driver_ros_interface youbot_driver_for_ud.launch
+
+- *joint_state* について
+
+パンチルト機構の 2つのDynamixel を `pantilt_joint_states` に，youBotを `ud_base_joint_states`で rename した後，sourcelistに追加しています．
+
+    <rosparam param="source_list">["pantilt_joint_states","ud_base_joint_states"]</rosparam>
