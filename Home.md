@@ -34,7 +34,7 @@ Welcome to the ubiquitous_display_description wiki!
     roslaunch ubiquitous_display_description ubiquitous_display_for_gazebo_description.launch gui:=true
 
 その他
-    ---
+---
 - xacroファイルからurdfファイルへの変換
 
     $ roscd ubiquitous_display_description/robots
